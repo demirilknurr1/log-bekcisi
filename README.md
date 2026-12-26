@@ -35,6 +35,7 @@ Tarayıcıda http://127.0.0.1:5000 adresini aç. Panele parolayla girilir, parol
 | Saldırı sonrası giriş | Kaba kuvvetten sonraki 10 dakikada aynı IP'den başarılı giriş | Kritik | 5.25, 8.16 |
 | Mesai dışı giriş | Hafta sonu veya 08:00-19:00 dışında başarılı giriş | Orta | 5.15, 8.16 |
 | Yavaş saldırı | Aynı IP'den 24 saatte en az 6 başarısız giriş, 1 saatten uzun süreye yayılmış | Yüksek | 8.5, 8.16 |
+| Çoklu kullanıcı | Aynı IP'den 10 dakikada en az 4 farklı kullanıcı adıyla başarısız giriş | Yüksek | 8.5, 8.16 |
 
 ## Risk analizi
 

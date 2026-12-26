@@ -51,9 +51,19 @@ class KuralTestleri(unittest.TestCase):
 
     def test_ornek_log(self):
         kurallar = [u.kural for u in analiz_et(log_oku(ORNEK, 2026))]
-        self.assertEqual(kurallar, ["KABA_KUVVET", "KABA_KUVVET",
+        self.assertEqual(kurallar, ["KABA_KUVVET", "COKLU_KULLANICI", "KABA_KUVVET",
                                     "SALDIRI_SONRASI_GIRIS", "MESAI_DISI_GIRIS",
                                     "YAVAS_SALDIRI"])
+
+    def test_coklu_kullanici(self):
+        olaylar = [Olay(SALI_OGLE + timedelta(minutes=i), False, ad, "203.0.113.1")
+            for i, ad in enumerate(["root", "admin", "test", "oracle"])]
+        self.assertEqual([u.kural for u in analiz_et(olaylar)], ["COKLU_KULLANICI"])
+
+    def test_coklu_kullanici_esik_altinda(self):
+        olaylar = [Olay(SALI_OGLE + timedelta(minutes=i), False, ad, "203.0.113.1")
+            for i, ad in enumerate(["root", "admin", "test", "root"])]
+        self.assertEqual([u.kural for u in analiz_et(olaylar)], [])
 
     def test_yavas_saldiri(self):
         uyarilar = analiz_et(denemeler(6, aralik_sn=1200))  # 20 dakikada bir

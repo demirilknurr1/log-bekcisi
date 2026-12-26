@@ -23,6 +23,7 @@ KONTROLLER = {
     "SALDIRI_SONRASI_GIRIS": "5.25 Olayların değerlendirilmesi; 8.16 İzleme faaliyetleri",
     "MESAI_DISI_GIRIS": "5.15 Erişim kontrolü; 8.16 İzleme faaliyetleri",
     "YAVAS_SALDIRI": "8.5 Güvenli kimlik doğrulama; 8.16 İzleme faaliyetleri",
+    "COKLU_KULLANICI": "8.5 Güvenli kimlik doğrulama; 8.16 İzleme faaliyetleri",
 }
 
 
@@ -157,9 +158,31 @@ def yavas_saldiri_bul(olaylar):
 
     return uyarilar
 
+def coklu_kullanici_bul(olaylar):
+    """Kural 5: aynı IP'den 10 dakikada en az 4 farklı kullanıcı adı denemesi."""
+    uyarilar = []
+    denemeler = defaultdict(deque)
+    bildirilen = set()
+
+    for olay in sorted(olaylar, key=lambda o: o.zaman):
+        if olay.basarili or olay.ip in bildirilen:
+            continue
+        pencere = denemeler[olay.ip]
+        pencere.append(olay)
+        while olay.zaman - pencere[0].zaman > timedelta(minutes=10):
+            pencere.popleft()
+        sayi = len(set(o.kullanici for o in pencere))
+        if sayi >= 4:
+            uyarilar.append(Uyari("COKLU_KULLANICI", "Yüksek", olay.zaman, olay.ip,
+                                    olay.kullanici, f"{sayi} farklı kullanıcı"))
+            bildirilen.add(olay.ip)
+
+    return uyarilar
+
+
 
 def analiz_et(olaylar):
-        return sorted(saldiri_bul(olaylar) + mesai_disi_bul(olaylar) + yavas_saldiri_bul(olaylar),
+    return sorted(saldiri_bul(olaylar) + mesai_disi_bul(olaylar) + yavas_saldiri_bul(olaylar) + coklu_kullanici_bul(olaylar),
         key=lambda u: u.zaman)
 
 
