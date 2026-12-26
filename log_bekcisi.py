@@ -22,6 +22,7 @@ KONTROLLER = {
     "KABA_KUVVET": "8.5 Güvenli kimlik doğrulama; 8.16 İzleme faaliyetleri",
     "SALDIRI_SONRASI_GIRIS": "5.25 Olayların değerlendirilmesi; 8.16 İzleme faaliyetleri",
     "MESAI_DISI_GIRIS": "5.15 Erişim kontrolü; 8.16 İzleme faaliyetleri",
+    "YAVAS_SALDIRI": "8.5 Güvenli kimlik doğrulama; 8.16 İzleme faaliyetleri",
 }
 
 
@@ -135,9 +136,31 @@ def mesai_disi_bul(olaylar):
         and (o.zaman.weekday() >= 5 or not MESAI_BASLANGIC <= o.zaman.hour < MESAI_BITIS)
     ]
 
+def yavas_saldiri_bul(olaylar):
+    """Kural 4: 24 saatte en az 6 deneme, 1 saatten uzun süreye yayılmış."""
+    uyarilar = []
+    denemeler = defaultdict(deque)
+    bildirilen = set()  # Her IP için tek uyarı
+
+    for olay in sorted(olaylar, key=lambda o: o.zaman):
+        if olay.basarili or olay.ip in bildirilen:
+            continue
+        pencere = denemeler[olay.ip]
+        pencere.append(olay)
+        while olay.zaman - pencere[0].zaman > timedelta(hours=24):
+            pencere.popleft()
+        sayi = sum(o.adet for o in pencere)
+        if sayi >= 6 and olay.zaman - pencere[0].zaman > timedelta(hours=1):
+            uyarilar.append(Uyari("YAVAS_SALDIRI", "Yüksek", olay.zaman, olay.ip,
+                                  olay.kullanici, f"{sayi} yavaş deneme"))
+            bildirilen.add(olay.ip)
+
+    return uyarilar
+
 
 def analiz_et(olaylar):
-    return sorted(saldiri_bul(olaylar) + mesai_disi_bul(olaylar), key=lambda u: u.zaman)
+        return sorted(saldiri_bul(olaylar) + mesai_disi_bul(olaylar) + yavas_saldiri_bul(olaylar),
+        key=lambda u: u.zaman)
 
 
 # --- 3. Kaydetme -------------------------------------------------------------
