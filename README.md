@@ -17,10 +17,12 @@ Uyarılar ekrana yazılır ve `uyarilar.db` dosyasına kaydedilir. Örnek log ku
 
 ```
 python -m pip install -r requirements.txt
+python log_bekcisi.py ornek_auth.log --yil 2026
+python kullanici_ekle.py
 python panel.py
 ```
 
-Tarayıcıda http://127.0.0.1:5000 adresini aç. Panelde henüz giriş ekranı yoktur, yalnızca yerel kullanım içindir.
+Tarayıcıda http://127.0.0.1:5000 adresini aç. Panele parolayla girilir, parolalar scrypt hash olarak saklanır. Panel yalnızca yerel kullanım içindir.
 
 ![Log Bekçisi paneli](panel.png)
 
@@ -49,11 +51,12 @@ Skor = olasılık × etki (1-5). 1-7 düşük, 8-14 orta, 15-25 yüksek.
 
 - Farklı IP'lerden yapılan dağıtık saldırıları yakalamaz.
 - Mesai saatleri sabittir, resmi tatilleri bilmez.
+- Panelin giriş ekranında deneme sınırı ve çok faktörlü doğrulama yoktur.
 
 ## Yol haritası
 
 - [x] Yavaş saldırı kuralı
 - [x] Risk analizi tablosu
-- [ ] Flask paneli
+- [x] Flask paneli
 - [ ] E-posta veya Telegram bildirimi
 - [ ] GitHub Actions ile test ve Bandit taraması
