@@ -22,6 +22,18 @@ Uyarılar ekrana yazılır ve `uyarilar.db` dosyasına kaydedilir. Örnek log ku
 | Mesai dışı giriş | Hafta sonu veya 08:00-19:00 dışında başarılı giriş | Orta | 5.15, 8.16 |
 | Yavaş saldırı | Aynı IP'den 24 saatte en az 6 başarısız giriş, 1 saatten uzun süreye yayılmış | Yüksek | 8.5, 8.16 |
 
+## Risk analizi
+
+Senaryo: 50 çalışanlı kurgusal bir e-ticaret şirketinin, müşteri verisi tutan ve SSH ile yönetilen sunucusu.
+
+Skor = olasılık × etki (1-5). 1-7 düşük, 8-14 orta, 15-25 yüksek.
+
+| Risk | Olasılık | Etki | Skor | Önlem | ISO 27001:2022 | Aracın katkısı |
+|---|---|---|---|---|---|---|
+| Zayıf parola yüzünden sunucuya girilmesi | 4 | 5 | 20 | Anahtarla giriş, çok faktörlü doğrulama | 8.5 | Kaba kuvvet ve yavaş saldırıları tespit eder |
+| İnternete açık SSH'a VPN veya proxy arkasından erişilmesi | 4 | 5 | 20 | Yalnızca şirket VPN'i veya izinli IP'ler | 5.15, 8.20 | Kısmi: IP'nin VPN olup olmadığını bilmez |
+| Eski çalışanın açık kalan hesabıyla veri sızdırması | 3 | 5 | 15 | Aynı gün hesap ve anahtar iptali, düzenli erişim gözden geçirmesi | 5.18, 6.5 | Kısmi: yalnızca mesai dışı girişi yakalar |
+
 ## Bilinen sınırlar
 
 - Farklı IP'lerden yapılan dağıtık saldırıları yakalamaz.
@@ -30,7 +42,7 @@ Uyarılar ekrana yazılır ve `uyarilar.db` dosyasına kaydedilir. Örnek log ku
 ## Yol haritası
 
 - [x] Yavaş saldırı kuralı
-- [ ] Risk analizi tablosu
+- [x] Risk analizi tablosu
 - [ ] Flask paneli
 - [ ] E-posta veya Telegram bildirimi
 - [ ] GitHub Actions ile test ve Bandit taraması
