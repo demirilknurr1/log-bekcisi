@@ -1,0 +1,36 @@
+# Log Bekçisi
+
+SSH giriş loglarında şüpheli hareketleri bulan ve her bulguyu ISO/IEC 27001:2022 Ek A kontrolleriyle eşleştiren Python aracı.
+
+## Çalıştırma
+
+Python 3.8 veya üzeri yeterlidir, ek paket gerekmez.
+
+```
+python log_bekcisi.py ornek_auth.log --yil 2026
+python -m unittest -v
+```
+
+Uyarılar ekrana yazılır ve `uyarilar.db` dosyasına kaydedilir. Örnek log kurgusaldır.
+
+## Kurallar
+
+| Kural | Koşul | Önem | ISO 27001:2022 |
+|---|---|---|---|
+| Kaba kuvvet | Aynı IP'den 5 dakikada en az 5 başarısız giriş | Yüksek | 8.5, 8.16 |
+| Saldırı sonrası giriş | Kaba kuvvetten sonraki 10 dakikada aynı IP'den başarılı giriş | Kritik | 5.25, 8.16 |
+| Mesai dışı giriş | Hafta sonu veya 08:00-19:00 dışında başarılı giriş | Orta | 5.15, 8.16 |
+
+## Bilinen sınırlar
+
+- Yavaş saldırıları yakalamaz. Örnek logda 203.0.113.99, 20 dakikada bir deneme yapar ve uyarı üretmez.
+- Farklı IP'lerden yapılan dağıtık saldırıları yakalamaz.
+- Mesai saatleri sabittir, resmi tatilleri bilmez.
+
+## Yol haritası
+
+- [ ] Yavaş saldırı kuralı
+- [ ] Risk analizi tablosu
+- [ ] Flask paneli
+- [ ] E-posta veya Telegram bildirimi
+- [ ] GitHub Actions ile test ve Bandit taraması
