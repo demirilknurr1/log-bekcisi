@@ -13,6 +13,17 @@ python -m unittest -v
 
 Uyarılar ekrana yazılır ve `uyarilar.db` dosyasına kaydedilir. Örnek log kurgusaldır.
 
+## Panel
+
+```
+python -m pip install -r requirements.txt
+python panel.py
+```
+
+Tarayıcıda http://127.0.0.1:5000 adresini aç. Panelde henüz giriş ekranı yoktur, yalnızca yerel kullanım içindir.
+
+![Log Bekçisi paneli](panel.png)
+
 ## Kurallar
 
 | Kural | Koşul | Önem | ISO 27001:2022 |
