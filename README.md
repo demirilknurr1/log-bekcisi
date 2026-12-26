@@ -53,6 +53,7 @@ Skor = olasılık × etki (1-5). 1-7 düşük, 8-14 orta, 15-25 yüksek.
 - Farklı IP'lerden yapılan dağıtık saldırıları yakalamaz.
 - Mesai saatleri sabittir, resmi tatilleri bilmez.
 - Panelin giriş ekranında deneme sınırı ve çok faktörlü doğrulama yoktur.
+- 24 saatte 6'dan az deneme yapan çok yavaş saldırıları yakalamaz.
 
 ## Yol haritası
 
