@@ -13,6 +13,18 @@
 </head>
 <body>
   <h1>Log Bekçisi</h1>
+  
+    <form method="get">
+    <label>Önem:
+      <select name="onem">
+        <option value="">Tümü</option>
+        {% for o in onemler %}
+        <option value="{{ o }}" {% if o == secilen %}selected{% endif %}>{{ o }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button>Filtrele</button>
+  </form>
   <p>{{ uyarilar|length }} uyarı</p>
   <table>
     <tr><th>Zaman</th><th>Önem</th><th>Kural</th><th>IP</th><th>Kullanıcı</th><th>Detay</th><th>ISO 27001</th></tr>
