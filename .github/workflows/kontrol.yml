@@ -1,0 +1,21 @@
+name: Kontrol
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Testler
+        run: python -m unittest -v
+      - name: Güvenlik taraması
+        run: |
+          python -m pip install bandit
+          python -m bandit -r .

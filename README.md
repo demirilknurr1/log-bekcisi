@@ -1,4 +1,5 @@
 # Log Bekçisi
+![Kontrol](https://github.com/demirilknurr1/log-bekcisi/actions/workflows/kontrol.yml/badge.svg)
 
 SSH giriş loglarında şüpheli hareketleri bulan ve her bulguyu ISO/IEC 27001:2022 Ek A kontrolleriyle eşleştiren Python aracı.
 
@@ -59,4 +60,4 @@ Skor = olasılık × etki (1-5). 1-7 düşük, 8-14 orta, 15-25 yüksek.
 - [x] Risk analizi tablosu
 - [x] Flask paneli
 - [ ] E-posta veya Telegram bildirimi
-- [ ] GitHub Actions ile test ve Bandit taraması
+- [x] GitHub Actions ile test ve Bandit taraması
